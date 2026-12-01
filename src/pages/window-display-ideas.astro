@@ -1,0 +1,93 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { faqLd } from '../data/site';
+const faq = [
+  { q: 'How much does a good window display cost?', a: 'It can cost almost nothing. Most of the ideas here use stock you already have, paper, string and a few hours. Spend on lighting before props: a lit window works after dark, and a dark one does not exist at night.' },
+  { q: 'How many products should go in a small window?', a: 'Fewer than you think. One hero piece, or a small group that tells one story, reads from the sidewalk. If you can’t say what the window is about in five words, take something out.' },
+  { q: 'Should I put prices in the window?', a: 'For a neighborhood shop, a clear price on the featured piece usually helps people decide to come in. Use one neat price card rather than many tags, and keep it readable from the sidewalk.' },
+];
+---
+<Guide
+  title="Window Display Ideas for Small Shops | Window Dressing"
+  description="Window display ideas for small shops and boutiques, sorted by budget and season, with the rules that make people stop and a way to count what works."
+  path="/window-display-ideas/"
+  name="Window display ideas"
+  h1="Window display ideas that make people stop on the sidewalk"
+  tag="01"
+  ld={[faqLd(faq)]}
+>
+  <p class="lead">A good window display isn't the prettiest one on the street. It's the one that makes someone slow down, read it in three seconds and open the door. These window display ideas are sorted by what they cost you, with the four rules underneath every one.</p>
+  <p>If you want them laid out over a month, the <a href="/">four-week window planner</a> on our home page builds the schedule for you.</p>
+
+  <h2>Four rules under every window</h2>
+  <ol>
+    <li><b>One story.</b> A window that says one thing gets read. “Linen for warm days.” “Gifts under one price.” “New this week.” If it needs a paragraph, it's two windows.</li>
+    <li><b>A focal point at eye level.</b> Put the hero piece where an adult's eyes land, a little off-center. Everything else leads the eye to it.</li>
+    <li><b>Odd numbers, different heights.</b> Groups of three or five, on risers, boxes or stacked books, look arranged rather than lined up.</li>
+    <li><b>Light.</b> A lit window keeps working after you close. Aim the light at the hero piece, not at the glass.</li>
+  </ol>
+
+  <h2>Window display ideas that cost nothing</h2>
+  <div class="idea"><p class="when">Free · 1 hour</p><h3>1. The single-color window</h3><p>Pull everything you stock in one color and fill the window with it. It reads from across the street and changes the whole look of the block. Next month, pick another color.</p></div>
+  <div class="idea"><p class="when">Free · 30 minutes</p><h3>2. One piece, nothing else</h3><p>An empty window with one object in it, well lit, looks confident. It works best with a piece that has a story or great texture.</p></div>
+  <div class="idea"><p class="when">Free · 1 hour</p><h3>3. The “what's new” shelf</h3><p>Turn the window into a shelf of this week's arrivals with a hand-lettered card: “New this week.” Regulars learn to look every time they pass.</p></div>
+  <div class="idea"><p class="when">Free · 1 hour</p><h3>4. The staff pick</h3><p>Let each person in the shop pick one piece and write one line on why. Handwritten cards with first names feel personal from the sidewalk.</p></div>
+  <div class="idea"><p class="when">Free · 30 minutes</p><h3>5. Behind the scenes</h3><p>Show how something is made, packed or chosen: the raw material next to the finished piece, the sketch next to the product. People stop to understand.</p></div>
+  <div class="idea"><p class="when">Free · 1 hour</p><h3>6. A question on the glass</h3><p>Write a question in window marker: “Looking for a gift under one price?” Put the answer behind it. A question pulls the eye more than a statement.</p></div>
+
+  <h2>Window display ideas on a small budget</h2>
+  <div class="idea"><p class="when">Paper and string</p><h3>7. Paper that moves</h3><p>Paper shapes hung on clear thread at different heights: leaves, stars, birds, folded fans. They catch the light and move a little when the door opens.</p></div>
+  <div class="idea"><p class="when">Risers and boxes</p><h3>8. The staircase</h3><p>Build steps from wooden crates or painted boxes and climb the product up them, small to large. It gives a small window depth.</p></div>
+  <div class="idea"><p class="when">Thrifted props</p><h3>9. A room in the window</h3><p>A chair, a lamp, a side table and your products, as if someone lived there. It shows how things look at home, which is the question a shopper is asking.</p></div>
+  <div class="idea"><p class="when">Window marker</p><h3>10. Writing on the glass</h3><p>A line of hand lettering on the glass, a simple drawing, an arrow pointing to the door. Easy to wipe off and redo every week.</p></div>
+  <div class="idea"><p class="when">Fabric</p><h3>11. A backdrop</h3><p>A plain fabric or paper backdrop behind the display hides the shop and makes the window a stage. Change its color with the season.</p></div>
+  <div class="idea"><p class="when">A small lamp</p><h3>12. The night window</h3><p>One warm lamp on a timer, aimed at the hero piece, keeps the window working after you close. Evening walkers are shoppers for tomorrow.</p></div>
+
+  <h2>Window display ideas by season</h2>
+  <div class="table"><table>
+    <thead><tr><th>Season</th><th>Idea</th><th>Why people stop</th></tr></thead>
+    <tbody>
+      <tr><td>Winter</td><td>Gifts already wrapped, next to the same piece unwrapped</td><td>It answers “what would this look like as a gift?”</td></tr>
+      <tr><td>Early spring</td><td>Everything in fresh light colors, paper flowers on thread</td><td>The window changes before the weather does</td></tr>
+      <tr><td>Summer</td><td>One outfit or set for a day out, with props from that day</td><td>People can picture where they'd use it</td></tr>
+      <tr><td>Back to school</td><td>A desk or a bag, packed with what you sell</td><td>Shows a ready-made answer to a list</td></tr>
+      <tr><td>Fall</td><td>Warm textures stacked at different heights</td><td>Texture invites people to come in and touch</td></tr>
+    </tbody>
+  </table></div>
+  <p>Local moments work too: a street fair, a school play, a neighborhood anniversary. A window that mentions what's happening on your block shows you're part of it.</p>
+
+  <h2>Windows that bring back the regulars</h2>
+  <p>Window ideas usually aim at strangers. One week a month, aim yours at the people who already shop with you:</p>
+  <ul>
+    <li><b>A “Regulars first” sign:</b> new arrivals shown to cardholders before anyone else, or a small reward after a set number of visits.</li>
+    <li><b>“You asked for it”:</b> the piece your regulars asked you to bring back, with a card saying so.</li>
+    <li><b>A thank-you window:</b> a simple message to the neighborhood around an anniversary or the end of the year.</li>
+  </ul>
+  <p>How to set up the reward itself is in our <a href="/frequent-customer-program/">frequent customer program</a> guide.</p>
+
+  <h2>Lighting a small window</h2>
+  <p>Light decides whether your window exists after dark, and it changes how colors read in the day. A few rules for a small window:</p>
+  <ul>
+    <li><b>Warm over cold.</b> A warm white makes fabric, wood and skin look good. Very cold light flattens a window.</li>
+    <li><b>From the side and above.</b> Light from straight ahead bounces off the glass. Aim from a top corner toward the hero piece.</li>
+    <li><b>One spot brighter than the rest.</b> The eye goes to the brightest point first. Make it your hero piece.</li>
+    <li><b>On a timer.</b> Keep the window lit for the evening walk after you close, then off for the night.</li>
+  </ul>
+
+  <h2>Mistakes that make people walk past</h2>
+  <ul>
+    <li><b>Too much stock.</b> A crowded window looks like storage. Take out half, then take out one more.</li>
+    <li><b>Faded or dusty pieces.</b> Sun fades fabric and paper. Rotate anything that sits in direct light, and clean the glass inside and out every week.</li>
+    <li><b>Signs nobody can read.</b> Test every sign from across the street. If you can't read it there, make it bigger or cut words.</li>
+    <li><b>The same window for months.</b> People who pass every day stop seeing it. Change something every week, even if it's small.</li>
+    <li><b>A window that hides the shop.</b> Leave a gap so people can see in. A glimpse of a warm, open shop is an invitation.</li>
+  </ul>
+
+  <h2>How to know which idea worked</h2>
+  <p>Stand inside for fifteen minutes at the same hour each day and tally people who pass, people who stop and people who come in. Do it before and after each change. If a window doubles the stops but not the walk-ins, the window works and the next step is the door and the floor: <a href="/visual-merchandising-small-store/">visual merchandising for small stores</a> and <a href="/increase-foot-traffic/">how to increase foot traffic</a> pick up from there.</p>
+
+  <section class="faq">
+    <h2>Questions at the counter</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+</Guide>

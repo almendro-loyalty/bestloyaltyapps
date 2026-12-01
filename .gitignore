@@ -1,0 +1,5 @@
+.astro/
+CONSULTAS.md
+_entrega/
+dist/
+node_modules/

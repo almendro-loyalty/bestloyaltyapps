@@ -1,0 +1,27 @@
+---
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Tag from '../components/Tag.astro';
+import KeepReading from '../components/KeepReading.astro';
+import { breadcrumbLd } from '../data/site';
+interface Props {
+  title: string; description: string; path: string; name: string; h1: string;
+  tag: string; tagLabel?: string; ld?: object[]; sticky?: boolean; next?: boolean; kicker?: string;
+}
+const { title, description, path, name, h1, tag, tagLabel = 'TAG', ld = [], sticky = false, next = true, kicker = 'Guide' } = Astro.props;
+const crumbs = [{ name: 'Window Dressing', path: '/' }, { name, path }];
+---
+<Base title={title} description={description} path={path} ld={[breadcrumbLd(crumbs), ...ld]} sticky={sticky}>
+  <div class="guide">
+    <article class="paper">
+      <Tag n={tag} label={tagLabel} />
+      <Crumbs items={crumbs} />
+      <p class="kick">{kicker}</p>
+      <h1>{h1}</h1>
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+  </div>
+  {next && <KeepReading path={path} />}
+</Base>

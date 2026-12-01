@@ -1,0 +1,122 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Transition from '../components/Transition.astro';
+import Almendro from '../components/Almendro.astro';
+import { faqLd, howToLd } from '../data/site';
+const steps = [
+  { name: 'Know your regulars', text: 'For two weeks, note how often the customers you recognize come in and what they buy.' },
+  { name: 'Choose the reward', text: 'Pick something that costs you little and feels like a treat, such as a gift item, gift wrap or a small credit on the next purchase.' },
+  { name: 'Set the visits', text: 'Choose a number of visits a regular can reach in a couple of months.' },
+  { name: 'Say it the same way', text: 'Write one sentence your team says at the counter, and put a small sign by the register and in the window.' },
+  { name: 'Put the card on the phone', text: 'Use a digital loyalty card your customers save to their phone so it is not lost and you can see who comes back.' },
+];
+const faq = [
+  { q: 'Is a frequent customer program worth it for a small shop?', a: 'It is one of the few marketing ideas that only pays when it works: you give the reward only to someone who already came back several times. For a neighborhood shop, where the same people pass every week, that fits well.' },
+  { q: 'Visits or spending: what should I count?', a: 'Visits are simpler to explain and to track. Counting spend rewards big baskets but needs a system and more explaining at the counter. Most small shops can start with visits.' },
+  { q: 'Should the card expire?', a: 'It is simpler if it does not. If you need an end date, pick a long one, print it on the sign and say it at the counter, so nobody is surprised when they come to redeem.' },
+  { q: 'Can I run the program alongside sales and discounts?', a: 'Yes, but decide in advance whether a sale purchase still counts as a visit, and write it on the sign. Mixed messages at the counter cost more trust than any discount earns.' },
+  { q: 'What reward works in retail?', a: 'Something that feels like a gift rather than a discount: a small item from your shop, free gift wrapping, a tote, or a small credit toward the next purchase. Do the math on what it costs you before you print or set it up.' },
+];
+---
+<Guide
+  title="Frequent Customer Program for Small Shops | Window Dressing"
+  description="Set up a frequent customer program for a neighborhood shop: know your regulars, choose the reward, set the visits, train the counter, card on the phone."
+  path="/frequent-customer-program/"
+  name="Frequent customer program"
+  h1="A frequent customer program for your regulars, tag by tag"
+  tag="06" kicker="Tag 06 · Frequent customers"
+  ld={[howToLd('How to set up a frequent customer program for a small shop', steps), faqLd(faq)]}
+  sticky
+>
+  <p class="lead">A frequent customer program is a promise to the people who already like your shop: come back, and we'll notice. In a neighborhood store, where the same faces pass every week, it may be the most useful piece of marketing you run. Here's how to set one up in five steps.</p>
+
+  <h2>Step 1 · Know your regulars</h2>
+  <p>Before you choose anything, look at who already comes back. For two weeks, keep a note at the counter: the customers you recognize, how often they come in, roughly what they buy. You'll end up with a picture like “a few people every week, a larger group about once a month.” That rhythm decides everything else.</p>
+
+  <h2>Step 2 · Choose the reward</h2>
+  <p>The reward should feel like a gift, not a coupon. In retail, that usually means something from your own shelves or a small service:</p>
+  <ul>
+    <li>a small item you stock (a candle, a card, a pair of socks);</li>
+    <li>free gift wrapping for a season;</li>
+    <li>a tote bag with your name on it;</li>
+    <li>a small credit toward the next purchase.</li>
+  </ul>
+  <p>Check what it costs you, not what it sells for. A tote that sells at a nice price may cost you a fraction of that.</p>
+  <div class="callout">
+    <span class="ex">Example math, in your currency</span>
+    <p>Reward: a tote that costs you 4. Visits to earn it: 6. Average purchase: 30.<br>The customer spends 6 × 30 = 180 to earn it. You give back 4 ÷ 180 ≈ 2.2% of that spend.</p>
+  </div>
+
+  <h2>Step 3 · Set the visits</h2>
+  <p>Match the number to the rhythm from Step 1. If your regulars come about once a month, a reward after 12 visits takes a year: too far. Six visits lands in about half a year for them and much sooner for weekly regulars. Count a visit with a purchase, and say whether a big purchase counts once or more.</p>
+
+  <h2>Step 4 · Say it the same way</h2>
+  <p>One sentence, said by everyone, at the moment of paying:</p>
+  <div class="callout"><p>“Do you have our regulars card? Every sixth visit, the tote is on us.”</p></div>
+  <ul>
+    <li>A small sign by the register with the same words.</li>
+    <li>Week 4 of the <a href="/">window planner</a>: a “Regulars first” sign in the window, so passers-by see that coming back is rewarded.</li>
+    <li>A line in your weekly email or post, if you have one.</li>
+  </ul>
+
+  <h2>Step 5 · Put the card on their phone with Almendro</h2>
+  <p>You can start with a printed card and a stamp. It works for a few weeks. Then the problems arrive, right when the program should start paying off:</p>
+
+  <Transition campaign="transicion" title="Tag 06: the card your regulars won't lose" id="transition" />
+
+  <p>With the card on the phone you also see the rhythm from Step 1 without a notebook: who comes every week, who's one visit from the reward, who hasn't been in for a while. A short note to that last group can bring them back in.</p>
+
+  <Almendro campaign="transicion" expanded />
+
+  <h2>Paper card or digital card: a quick comparison</h2>
+  <div class="table"><table>
+    <thead><tr><th></th><th>Paper card</th><th>Digital card on the phone</th></tr></thead>
+    <tbody>
+      <tr><td>Cost to start</td><td>Printing and a stamp</td><td>A subscription</td></tr>
+      <tr><td>Customer has to carry</td><td>One more card in the wallet</td><td>Nothing extra: it's on the phone</td></tr>
+      <tr><td>If it's lost</td><td>Start over</td><td>It isn't</td></tr>
+      <tr><td>Copies</td><td>Hard to prevent</td><td>Only your team can stamp</td></tr>
+      <tr><td>What you learn</td><td>Nothing, unless you take notes</td><td>Who comes back and who stopped</td></tr>
+      <tr><td>Reaching regulars</td><td>Only when they walk in</td><td>A notification when you want them back</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Mistakes that sink a frequent customer program</h2>
+  <ul>
+    <li><b>A reward nobody wants.</b> “5% off” on a small purchase feels like nothing. A real object or service feels like a gift.</li>
+    <li><b>Too many visits.</b> If the reward is a year away for your typical regular, they stop counting.</li>
+    <li><b>Asking only sometimes.</b> If one person mentions the card and another forgets, customers don't trust it.</li>
+    <li><b>Fine print at the counter.</b> Exceptions announced when someone tries to redeem lose the customer you built the program for.</li>
+    <li><b>Changing the rules mid-way.</b> If you must change, honor the old cards for a set time and say so on the sign.</li>
+  </ul>
+
+  <h2>Example: a gift shop's first two months</h2>
+  <div class="callout">
+    <span class="ex">Example story, written for this guide</span>
+    <p>A small gift shop counts regulars for two weeks and sees a handful of weekly faces and a bigger monthly group. It picks a reward that costs little (free gift wrap for a season plus a small card) after 6 visits, writes the counter sentence, puts a sign by the register and a “Regulars first” card in the window in week four. After two months it compares visits from recognized faces with the first two weeks, and adjusts the visit count if nobody has reached the reward yet.</p>
+  </div>
+  <p>Nothing in that example depends on a big budget. It depends on doing the five steps in order and saying the same sentence every time.</p>
+
+  <h2>Retail versus restaurants</h2>
+  <p>A café card might reward every tenth coffee, because people buy coffee most days. A shop is visited less often, so the numbers change: fewer visits to the reward, and a reward that feels special rather than routine. Count a visit with a purchase, not every item, so a big basket isn't confusing at the counter.</p>
+
+  <h2>Small extras that cost nothing</h2>
+  <ul>
+    <li><b>Celebrate the reward out loud.</b> “This one's on us.” Other customers hear it.</li>
+    <li><b>Start with one stamp.</b> A card with progress on it gets kept.</li>
+    <li><b>Mark the rhythm.</b> When someone reaches the reward, hand over the next card right away.</li>
+  </ul>
+
+  <h2>After launch: what to watch</h2>
+  <ol>
+    <li><b>Sign-ups.</b> If few customers join, the problem is Step 4: the team isn't asking, or the sign isn't seen.</li>
+    <li><b>Rewards earned.</b> If nobody reaches the reward in two or three months, the visit count is too high for your rhythm.</li>
+    <li><b>Visits from people you recognize.</b> The number this whole program exists to move. Compare it with your notes from Step 1.</li>
+  </ol>
+  <p>Change one thing at a time and give it a few weeks. For bringing new faces to the door in the first place, see <a href="/increase-foot-traffic/">how to increase foot traffic</a> and <a href="/window-display-ideas/">window display ideas</a>.</p>
+
+  <section class="faq">
+    <h2>Questions at the counter</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+</Guide>

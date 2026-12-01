@@ -1,0 +1,6 @@
+---
+// Signature: swing tag on a string with the guide number («Tag 06»).
+interface Props { n: string; label?: string }
+const { n, label = 'TAG' } = Astro.props;
+---
+<div class="swing" aria-hidden="true"><svg class="swing-str" viewBox="0 0 40 46"><path d="M4 0C10 18 28 18 24 44" fill="none" stroke="var(--c5)" stroke-width="1.2"/></svg><span class="swing-tag"><i></i>{label}<b>{n}</b></span></div>

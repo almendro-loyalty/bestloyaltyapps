@@ -1,0 +1,13 @@
+---
+import { GUIDES } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = GUIDES.filter((g) => g.href !== path);
+---
+<nav class="next" aria-labelledby="kr-h">
+  <h2 id="kr-h">More tags on the rail</h2>
+  <ul>
+    {items.map((g) => <li><a href={g.href}><small>TAG {g.tag}</small>{g.t}</a></li>)}
+    {path !== '/' && <li><a href="/"><small>TAG 05</small>Four-week window planner</a></li>}
+  </ul>
+</nav>

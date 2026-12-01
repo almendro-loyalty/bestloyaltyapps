@@ -1,0 +1,87 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { faqLd, howToLd } from '../data/site';
+const steps = [
+  { name: 'Walk in as a stranger', text: 'Enter your shop from the sidewalk and note where your eyes go first, what you can reach and where you stop.' },
+  { name: 'Clear the first few steps', text: 'Keep the area just inside the door open so people can adjust before they shop.' },
+  { name: 'Set one focal table', text: 'Place one table a few steps in with your featured story at three heights.' },
+  { name: 'Group by story, then by color', text: 'Arrange each wall and table around one idea, then by color from light to dark.' },
+  { name: 'Put prices where hands go', text: 'Make every price readable without asking or turning a tag.' },
+  { name: 'Light the focal points', text: 'Aim light at the focal table and the back wall so people walk all the way in.' },
+];
+const faq = [
+  { q: 'How often should I reset the floor?', a: 'Move something every week and reset the main table every two to four weeks. Regulars notice small changes, and small changes are easier to keep up with than a full reset.' },
+  { q: 'What if my shop is very narrow?', a: 'Use the walls and the back. Keep the center clear, put the focal table near the back wall so people walk in, and light the back more than the front.' },
+];
+---
+<Guide
+  title="Visual Merchandising for Small Stores | Window Dressing"
+  description="Visual merchandising for small stores, step by step: the first few steps inside the door, one focal table, grouping by story and color, prices and light."
+  path="/visual-merchandising-small-store/"
+  name="Visual merchandising"
+  h1="Visual merchandising for a small store, one table at a time"
+  tag="02"
+  ld={[howToLd('Visual merchandising for a small store', steps), faqLd(faq)]}
+>
+  <p class="lead">Visual merchandising is the window's job continued inside: deciding what people see, touch and pick up, in what order. In a small store every table counts. Here is a reset you can do in an afternoon, in six steps.</p>
+
+  <h2>Step 1 · Walk in as a stranger</h2>
+  <p>Go outside, cross the street, and walk back in as if you'd never seen the shop. Note three things: where your eyes go first, what you can reach without stretching, and where you stop walking. That last spot may be where many visitors stop too; everything beyond it needs a reason to walk there.</p>
+
+  <h2>Step 2 · Clear the first few steps</h2>
+  <p>People need a moment after the door to adjust from the street. Products in the first step or two can get walked past. Keep the first few steps open, with a mat, a plant or a sign, and start the selling a little further in.</p>
+
+  <h2>Step 3 · Set one focal table</h2>
+  <p>A few steps in, put one table that tells the same story as your window. Use the rule of three heights: something low and flat, something at middle height, something tall at the back. Leave space between groups so each one can be seen.</p>
+  <div class="callout"><span class="ex">Example table</span><p>Story: “Linen for warm days.” Low: folded shirts in three colors. Middle: one shirt on a stand with a scarf. Tall: a hanging dress on a branch or a rail behind.</p></div>
+
+  <h2>Step 4 · Group by story, then by color</h2>
+  <p>Each wall and each table gets one idea: an occasion, a use, a collection, a color. Inside the group, arrange by color from light to dark, left to right, the way people read. Sizes go small to large. Put the pieces you most want to sell at eye level and within easy reach; the backup stock goes low.</p>
+  <ul>
+    <li><b>Faces out.</b> Show the front of a few pieces instead of only the sides. One face-out per group is enough to show what's there.</li>
+    <li><b>Fold the same way.</b> Stacks folded to the same width look calm and full.</li>
+    <li><b>Leave a gap.</b> A full shelf with one gap looks like something just sold.</li>
+  </ul>
+
+  <h2>Step 5 · Put prices where hands go</h2>
+  <p>A shopper who has to ask or hunt for a price may simply leave. Put a clear sign on each group or a tag that faces out. If a table has one price for everything on it, say it once, large.</p>
+
+  <h2>Step 6 · Light the focal points</h2>
+  <p>Light pulls people. Aim light at the focal table and at the back wall, so the far end of the shop looks bright and worth the walk. Check for glare on the glass and for shadows on faces at the mirror.</p>
+
+  <h2>Color, the fastest fix</h2>
+  <p>If you only have an hour, fix color. Pull every table and wall into color groups and order them light to dark. A shop that looked busy and random starts to look chosen. Keep one accent color that repeats across the room (in a sign, a ribbon, a vase) so the space feels like one place.</p>
+  <ul>
+    <li><b>Neutrals as a frame.</b> Whites, creams and wood around the edges let the colored groups stand out.</li>
+    <li><b>Mirror the window.</b> The color of this week's window shows up again on the focal table, so people who came in for it find it at once.</li>
+  </ul>
+
+  <h2>The counter and the fitting room</h2>
+  <p>Two spots make people stand still: the counter, while they pay, and the fitting room, while they wait or change. Use both.</p>
+  <ul>
+    <li><b>At the counter:</b> small add-ons that go with your focal story, and the sign for your regulars card. That's where a <a href="/frequent-customer-program/">frequent customer program</a> gets explained in one sentence.</li>
+    <li><b>In the fitting room:</b> a good mirror, a hook, a stool and decent light. A note with what goes well with the piece they're trying on.</li>
+  </ul>
+
+  <h2>Small-store mistakes</h2>
+  <ul>
+    <li><b>Everything at the same height.</b> A flat room has no focal point. Add risers and use the walls.</li>
+    <li><b>Aisles too narrow.</b> If two people can't pass, one of them leaves.</li>
+    <li><b>Boxes on the floor.</b> Back stock out on the floor makes a shop feel unfinished.</li>
+  </ul>
+
+  <h2>A weekly five-minute check</h2>
+  <ol>
+    <li>Refill the focal table and fix the folds.</li>
+    <li>Move one piece from the back to the front.</li>
+    <li>Check every price is visible.</li>
+    <li>Dust the light fixtures and the glass.</li>
+    <li>Ask the team which piece customers picked up most, and give it a better spot.</li>
+  </ol>
+  <p>For what goes in the window that leads to this table, see <a href="/window-display-ideas/">window display ideas</a> or plan four weeks with the <a href="/">window planner</a>.</p>
+
+  <section class="faq">
+    <h2>Questions at the counter</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+</Guide>

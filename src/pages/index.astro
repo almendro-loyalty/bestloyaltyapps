@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Transition from '../components/Transition.astro';
+import Tag from '../components/Tag.astro';
+import { GUIDES, faqLd } from '../data/site';
+const faq = [
+  { q: 'How often should a small shop change its window?', a: 'Often enough that people who pass every day notice. The planner uses one change a week for four weeks: a small change each week keeps the window alive without a full rebuild. Count how many people stop before and after each change to find your own rhythm.' },
+  { q: 'What does a window have to do with a loyalty app for retail stores?', a: 'The window brings someone in once; a loyalty card brings them back. Week 4 of the planner puts your regulars in the window with a small sign, so the people who already know you get a reason to come in again and new faces see that you reward regulars.' },
+  { q: 'Is anything I type saved?', a: 'No. The planner runs in your browser and does not send anything to a server. Reload the page and it starts over.' },
+];
+const types = [
+  ['clothing', 'Clothing and accessories'],
+  ['gifts', 'Gifts and home goods'],
+  ['books', 'Books, stationery and paper'],
+  ['beauty', 'Beauty and wellness'],
+  ['other', 'Something else'],
+];
+---
+<Base
+  title="Loyalty App for Retail Stores: Window Planner | Window"
+  description="Window display ideas for neighborhood boutiques: plan four weeks of windows, one change a week, and put your regulars in the window with a loyalty card."
+  path="/"
+  ld={[faqLd(faq)]}
+  sticky
+>
+  <section class="hero wrap">
+    <p class="kick">Tag 05 · The window planner</p>
+    <h1>Window displays and loyalty ideas for neighborhood boutiques</h1>
+    <p class="lead">Your window is the one ad you pay for whether you use it or not. Plan four weeks of it below: one change a week, each with a reason people stop. Week four is for your regulars.</p>
+  </section>
+
+  <div class="win-wrap">
+    <form class="planner" id="pl" novalidate aria-label="Four-week window planner">
+      <Tag n="05" />
+      <h2>Plan your window</h2>
+      <div class="pl-f">
+        <div><label for="ty">What you sell</label><select id="ty">{types.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+        <div><label for="hp">The piece to feature</label><input id="hp" type="text" value="linen shirts" maxlength="40" autocomplete="off"><p class="help">One product or one small collection.</p></div>
+        <div><label for="sd">Week 1 starts on</label><input id="sd" type="date"><p class="help">The day you change the window.</p></div>
+        <div><label for="rw">Reward for regulars</label><input id="rw" type="text" value="A free tote bag" maxlength="40" autocomplete="off"></div>
+        <div><label for="vi">Visits to earn it</label><input id="vi" type="number" inputmode="numeric" min="2" max="30" step="1" value="6"></div>
+      </div>
+      <div class="window" id="win" aria-live="polite">
+        <div class="pane" id="p1"><span class="wk">Week 1</span><span class="dt"></span><p class="what"></p><p class="why"></p><p class="cnt"></p></div>
+        <div class="pane" id="p2"><span class="wk">Week 2</span><span class="dt"></span><p class="what"></p><p class="why"></p><p class="cnt"></p></div>
+        <div class="pane" id="p3"><span class="wk">Week 3</span><span class="dt"></span><p class="what"></p><p class="why"></p><p class="cnt"></p></div>
+        <div class="pane hl" id="p4"><span class="wk">Week 4</span><span class="dt"></span><p class="what"></p><p class="why"></p><p class="cnt"></p></div>
+      </div>
+      <p class="pl-sum" id="sum"></p>
+      <button type="submit" class="btn pl-go" id="go">Plan my window</button>
+    </form>
+  </div>
+
+  <div class="home-sec">
+    <Transition campaign="home" title="Week four needs a card your regulars keep" id="transition" hidden>
+      <p slot="lead" class="lead-out" id="t-lead">Your “Regulars first” sign: a free tote bag after 6 visits. A paper card is where that promise can break.</p>
+      <Fragment slot="chip">
+        <p>Use this when you sign up:</p>
+        <div class="chip"><span id="t-chip">6 visits · A free tote bag</span><button type="button" class="btn sec" id="t-copy">Copy</button></div>
+      </Fragment>
+    </Transition>
+
+    <article class="prose">
+      <h2>Window display ideas that earn their glass</h2>
+      <p>A window display has one job: make someone walking past slow down, look, and open the door. Everything else (beauty, mood, brand) serves that job. The four weeks in the planner each use a different reason to stop:</p>
+      <ol>
+        <li><b>One color, one story.</b> A window in one color reads from across the street. Too many colors read as clutter.</li>
+        <li><b>Price on the glass.</b> Someone who isn't sure what things cost may walk on by. One clear price answers that before the door.</li>
+        <li><b>Something to touch.</b> Put the featured piece just inside the door and invite people in to feel it. The window points; the table closes.</li>
+        <li><b>“Regulars first”.</b> A small sign that thanks your regulars, and tells new faces that coming back is rewarded.</li>
+      </ol>
+      <p>More ideas, sorted by budget and season, are in <a href="/window-display-ideas/">window display ideas</a>.</p>
+
+      <h2>Why a boutique needs both a window and a regulars program</h2>
+      <p>A window works on strangers. It gets the first visit. A loyalty program works on people who already came in once. It gets the second, fifth and tenth visit. A neighborhood shop needs both, because the same few blocks of people walk past your door every week. Some of them are strangers; most of them could be regulars.</p>
+      <p>That's what “loyalty app for retail stores” really means for a small shop: not a branded app nobody downloads, but a simple card your customers keep, a stamp each visit, and a reward they can see coming. We cover how to set one up, and what to watch out for, in <a href="/frequent-customer-program/">frequent customer program</a>.</p>
+
+      <h2>How to count what your window does</h2>
+      <p>You don't need sensors. Pick a fifteen-minute slot at the same hour each day, stand inside where you can see the glass, and tally two things: people who pass and people who stop. Then count who walks in. Do it for a week before you change the window and every week after.</p>
+      <div class="callout">
+        <span class="ex">Example tally, your numbers will differ</span>
+        <p>Monday, 12:00–12:15: 40 passed, 6 stopped, 2 came in.<br>Stop rate: 6 ÷ 40 = 15%. Walk-in rate: 2 ÷ 40 = 5%.</p>
+      </div>
+      <p>Compare the stop rate week to week, not with other shops. If a week's change doubles your stops but not your walk-ins, the window is doing its job and the door isn't: see <a href="/increase-foot-traffic/">how to increase foot traffic</a> for what happens between the glass and the counter.</p>
+
+      <h2>Window display ideas for every kind of shop</h2>
+      <p>The planner adapts the four weeks to what you sell. The logic behind each:</p>
+      <ul>
+        <li><b>Clothing and accessories:</b> show one outfit on a form with a folded stack next to it, so people see the piece worn and the choice of colors.</li>
+        <li><b>Gifts and home goods:</b> show the piece wrapped and unwrapped, or set a small table as if someone lived with it. It answers “what would this look like at home, or as a gift?”</li>
+        <li><b>Books, stationery and paper:</b> one cover facing out with a line from inside on a card. People stop to read.</li>
+        <li><b>Beauty and wellness:</b> a tray, a mirror and a tester just inside the door. The window invites; the tester closes.</li>
+      </ul>
+      <p>Whatever you sell, keep one hero piece per week and change at least one thing every seven days.</p>
+
+      <h2>The rest of the shop</h2>
+      <p>Once people are inside, the floor has to keep the promise the window made. These guides pick up where the glass ends:</p>
+      <ul class="cards">
+        {GUIDES.filter((g) => g.href !== '/frequent-customer-program/').map((g) => (
+          <li><small>TAG {g.tag}</small><h3><a href={g.href}>{g.t}</a></h3><p>{g.d}</p></li>
+        ))}
+      </ul>
+
+      <section class="faq">
+        <h2>Questions at the counter</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+    </article>
+  </div>
+
+  <Almendro campaign="home" />
+</Base>
+
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const val = (id: string) => ((($('#' + id) as HTMLInputElement).value) || '').trim();
+const PROPS: Record<string, string[]> = {
+  clothing: ['one outfit on a form, with a folded stack beside it', 'the piece on a form with one accessory', 'next to a basket of the fabric to touch'],
+  gifts: ['a gift already wrapped, next to the piece unwrapped', 'three of the piece at three heights', 'set as if someone lived with it'],
+  books: ['a stack of three, the top one open', 'the cover facing out, one line from inside on a card', 'next to a chair and a reading lamp'],
+  beauty: ['a tray with the piece and a small mirror', 'the piece next to what it smells or feels like', 'with a tester and a small mirror'],
+  other: ['your best seller in three sizes', 'the piece with the tool or the story behind it', 'where anyone can pick it up'],
+};
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const add = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const sd = $('#sd') as HTMLInputElement;
+if (!sd.value) { const t = new Date(); const k = (8 - t.getDay()) % 7 || 7; const m = add(t, k); sd.value = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}-${String(m.getDate()).padStart(2, '0')}`; }
+const trans = $('#transition');
+function plan() {
+  const ty = val('ty') || 'other';
+  const hp0 = val('hp');
+  const the = hp0 ? `the ${hp0}` : 'your best piece';
+  const one = hp0 ? `one of the ${hp0}` : 'your best piece';
+  const rw = val('rw') || 'a small thank-you';
+  const vi = Math.max(2, Math.round(parseFloat(val('vi')) || 6));
+  const [y, m, d] = (sd.value || '').split('-').map(Number);
+  const start = y ? new Date(y, m - 1, d) : new Date();
+  const p = PROPS[ty] || PROPS.other;
+  const rwl = rw.charAt(0).toLowerCase() + rw.slice(1);
+  const weeks = [
+    ['One color, one story', `Dress the whole window in one color taken from ${the}: ${p[0]}.`, 'One color reads from across the street.', 'Count stops for 15 minutes at the same hour, every day this week.'],
+    ['Price on the glass', `Keep ${the} and add one clear price card on the glass, at eye level.`, 'A visible price answers the first question before the door.', 'Count walk-ins in the same 15 minutes. Compare with week 1.'],
+    ['Something to touch', `Put ${one} on a table just inside the door, ${p[2]}. Sign on the glass: “Come feel it”.`, 'The window points; the table inside closes.', 'Count how many people pick it up.'],
+    ['“Regulars first” sign', `A small sign by ${the}: “Regulars first: ${rwl} after ${vi} visits”.`, 'Regulars get a reason to return; new faces see that coming back pays.', 'Count sign-ups to your card this week.'],
+  ];
+  weeks.forEach((w, i) => {
+    const el = $('#p' + (i + 1));
+    const a = add(start, i * 7), b = add(a, 6);
+    (el.querySelector('.wk') as HTMLElement).textContent = `Week ${i + 1} · ${w[0]}`;
+    (el.querySelector('.dt') as HTMLElement).textContent = `${fmt(a)} – ${fmt(b)}`;
+    (el.querySelector('.what') as HTMLElement).textContent = w[1];
+    (el.querySelector('.why') as HTMLElement).textContent = w[2];
+    (el.querySelector('.cnt') as HTMLElement).textContent = w[3];
+  });
+  const end = add(start, 27), next = add(start, 28);
+  $('#sum').textContent = `4 changes over 28 days, ${fmt(start)} to ${fmt(end)}. Plan the next window by ${fmt(add(next, -3))}; it goes up ${fmt(next)}.`;
+  $('#t-chip').textContent = `${vi} visits · ${rw}`;
+  $('#t-lead').textContent = `Your “Regulars first” sign: ${rwl} after ${vi} visits. A paper card is where that promise can break.`;
+}
+const form = $('#pl') as HTMLFormElement;
+form.addEventListener('input', plan);
+form.addEventListener('change', plan);
+form.addEventListener('submit', (e) => { e.preventDefault(); plan(); trans.hidden = false; trans.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#t-copy').addEventListener('click', async () => {
+  const t = $('#t-chip').textContent || '';
+  try { await navigator.clipboard.writeText(t); $('#t-copy').textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#t-chip')); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); $('#t-copy').textContent = 'Selected'; }
+});
+plan();
+</script>
