@@ -6,18 +6,7 @@ const { title, id = 'transition', hidden = false } = Astro.props;
 <section class="trans" id={id} aria-labelledby={`${id}-h`} hidden={hidden}>
   <slot name="lead" />
   <h2 id={`${id}-h`}>{title}</h2>
-  <ul class="bad">
-    <li><span aria-hidden="true">✗</span> A paper card gets lost: it stays in another wallet and your customer starts over.</li>
-    <li><span aria-hidden="true">✗</span> It gets damaged: wet, folded, the stamp fades.</li>
-    <li><span aria-hidden="true">✗</span> It gets copied: anyone can find a similar stamp.</li>
-    <li><span aria-hidden="true">✗</span> It leaves you no data: you don't know who comes back or who to reach out to.</li>
-  </ul>
-  <ul class="good">
-    <li><span aria-hidden="true">✓</span> It lives on your customer's phone: Apple Wallet or Google Wallet, no app to download.</li>
-    <li><span aria-hidden="true">✓</span> You stamp it with one tap.</li>
-    <li><span aria-hidden="true">✓</span> You see who comes back and who stopped coming.</li>
-    <li><span aria-hidden="true">✓</span> You send a notification when you want them back.</li>
-  </ul>
+  <p class="trans-t">Your four weeks are planned, and a paper loyalty card handed out in week four tends to end up in a drawer with last season's tags. Put it on their phone with Almendro, and send a notification the day the new window goes up.</p>
   <slot name="chip" />
   <a class="btn big" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Create your digital card · 7 days free →</a>
   <p class="note">Less than $1 a day. No credit card.</p>

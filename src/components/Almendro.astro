@@ -5,13 +5,11 @@ const { expanded = false } = Astro.props;
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
   <div class="alm-in">
-  <h2 id="alm-h">The best digital loyalty card: Almendro</h2>
-  <p>If you want customers to come back, your punch card has to live on their phone. The one we recommend is the Almendro digital loyalty card: your customer saves it to Apple Wallet or Google Wallet without downloading an app, you stamp it with one tap, and you send a notification when you want them back.</p>
-  <ul class="ok">
-    <li>✓ Set it up in 47 seconds, with your logo and your reward.</li>
-    <li>✓ More than 1,000 businesses in 14 countries across the Americas use it.</li>
-    <li>✓ Less than $1 a day. Try it free for 7 days, no credit card.</li>
-  </ul>
+  <h2 id="alm-h">The card for week four: Almendro</h2>
+  <figure class="alm-foto">
+    <img src="/images/bloque-800.webp" srcset="/images/bloque-480.webp 480w, /images/bloque-800.webp 800w" sizes="(min-width: 760px) 300px, min(320px, calc(100vw - 80px))" width="800" height="800" alt="A customer holds up a digital stamp card on their phone while the boutique owner points at it across the counter" loading="lazy" decoding="async" />
+  </figure>
+  <p>Week four is when regulars return, so the card they keep should already be on their phone. Our pick is the Almendro digital loyalty card: it carries your shop's look, takes 47 seconds to set up and costs less than $1 a day.</p>
   {expanded && (
     <>
       <h3>At your shop, in 3 steps</h3>
@@ -22,7 +20,7 @@ const { expanded = false } = Astro.props;
       </ol>
     </>
   )}
-  <p class="contra">What it doesn't do: no points or cashback, no referral program, and the free trial lasts 7 days.</p>
-  <a class="btn" href={almendroUrl('bloque', Astro.url.pathname)} rel="sponsored noopener">Try Almendro free for 7 days →</a>
+  <p class="contra">Fair warning: it runs on stamps, with no points, no cashback and no referral program.</p>
+  <a class="btn" href={almendroUrl('bloque', Astro.url.pathname)} rel="sponsored noopener">Dress week four with Almendro →</a>
   </div>
 </section>

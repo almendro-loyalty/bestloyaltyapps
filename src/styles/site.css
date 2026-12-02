@@ -190,3 +190,14 @@ main{display:block}
 /* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
 .heroe-foto{margin:32px auto 8px;max-width:880px;padding:0 clamp(16px,4vw,40px)}
 .heroe-foto img{display:block;width:100%;height:auto;border:1px solid #ead2cc}
+/* T8: imagen del bloque de Almendro (1:1), imagen de la guía (3:2), transición en frase y barra con línea + botón */
+.alm-foto{margin:6px 0 16px;max-width:320px}
+.alm-foto img,.guia-foto img{display:block;width:100%;height:auto;border:1px solid #ead2cc}
+@media (min-width:760px){.alm,.alm-in{display:flow-root}.alm-foto{float:right;width:min(300px,40%);margin:6px 0 18px 28px}}
+.guia-foto{margin:18px 0 28px;max-width:800px}
+.trans .trans-t,.aim .trans-t{font-size:1.08em;line-height:1.5;max-width:62ch}
+body.has-sticky .sticky{height:56px;gap:10px;white-space:normal;overflow:hidden;padding-left:12px;padding-right:12px}
+body.has-sticky .sticky .st-t{flex:0 1 auto;min-width:0;white-space:normal;text-align:left;font-size:12px;line-height:1.18;background:none;border:0;padding:0;border-radius:0;box-shadow:none;color:inherit}
+body.has-sticky .sticky .st-b{flex:0 0 auto;max-width:42%;font-size:13.5px;white-space:normal;text-align:center;line-height:1.15}
+@media (min-width:700px){body.has-sticky .sticky .st-t{font-size:15px}}
+@media (max-width:699px){body.has-sticky .sticky .st-t{background:var(--c5);padding:2px 6px}}
