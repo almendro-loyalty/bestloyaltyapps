@@ -187,3 +187,6 @@ main{display:block}
 .has-sticky .sticky{transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
 .has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
 @media (prefers-reduced-motion:reduce){.has-sticky .sticky,.has-sticky .sticky.on{transition:none!important}}
+/* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
+.heroe-foto{margin:32px auto 8px;max-width:880px;padding:0 clamp(16px,4vw,40px)}
+.heroe-foto img{display:block;width:100%;height:auto;border:1px solid #ead2cc}
