@@ -27,10 +27,12 @@ const types = [
   <section class="hero wrap">
     <p class="kick">Tag 05 · The window planner</p>
     <h1>Window displays and loyalty ideas for neighborhood boutiques</h1>
-    <p class="lead">Your window is the one ad you pay for whether you use it or not. Plan four weeks of it below: one change a week, each with a reason people stop. Week four is for your regulars.</p>
+    <p class="frase">Plan four weeks of window changes; week four brings regulars back.</p>
+    <a class="btn btn-heroe" href="#pl">Plan your window</a>
   </section>
 
   <div class="win-wrap">
+    <p class="pasos-l"><span><b>1</b> Pick what you sell ·</span> <span><b>2</b> Set the reward ·</span> <span><b>3</b> Plan the four weeks</span></p>
     <form class="planner" id="pl" novalidate aria-label="Four-week window planner">
       <Tag n="05" />
       <h2>Plan your window</h2>
@@ -53,7 +55,8 @@ const types = [
   </div>
 
   <div class="home-sec">
-    <Transition campaign="home" title="Week four needs a card your regulars keep" id="transition" hidden>
+    <p class="lead lead-home">Your window is the one ad you pay for whether you use it or not. Plan four weeks of it below: one change a week, each with a reason people stop. Week four is for your regulars.</p>
+    <Transition title="Week four needs a card your regulars keep" id="transition" hidden>
       <p slot="lead" class="lead-out" id="t-lead">Your “Regulars first” sign: a free tote bag after 6 visits. A paper card is where that promise can break.</p>
       <Fragment slot="chip">
         <p>Use this when you sign up:</p>
@@ -109,7 +112,7 @@ const types = [
     </article>
   </div>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
 
 <script>
@@ -159,9 +162,11 @@ function plan() {
   $('#t-lead').textContent = `Your “Regulars first” sign: ${rwl} after ${vi} visits. A paper card is where that promise can break.`;
 }
 const form = $('#pl') as HTMLFormElement;
-form.addEventListener('input', plan);
-form.addEventListener('change', plan);
-form.addEventListener('submit', (e) => { e.preventDefault(); plan(); trans.hidden = false; trans.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+let avisado = false;
+function resultado() { if (!avisado) { avisado = true; document.dispatchEvent(new CustomEvent('alm:resultado')); } }
+form.addEventListener('input', () => { plan(); resultado(); });
+form.addEventListener('change', () => { plan(); resultado(); });
+form.addEventListener('submit', (e) => { e.preventDefault(); plan(); resultado(); trans.hidden = false; trans.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 $('#t-copy').addEventListener('click', async () => {
   const t = $('#t-chip').textContent || '';
   try { await navigator.clipboard.writeText(t); $('#t-copy').textContent = 'Copied'; }
