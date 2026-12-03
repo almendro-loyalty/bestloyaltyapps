@@ -1,0 +1,103 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Almendro from '../components/Almendro.astro';
+import { faqLd, howToLd } from '../data/site';
+const steps = [
+  { name: 'Scan the code at the counter', text: 'The customer points the phone camera at the QR code by the register, or taps a link you sent.' },
+  { name: 'Add the pass to the wallet', text: 'The phone opens a preview of the card with an Add button for Apple Wallet or Google Wallet.' },
+  { name: 'Show it on the next visit', text: 'At the next purchase the customer opens the wallet and shows the card, and your team adds the punch.' },
+];
+const faq = [
+  { q: 'Is a digital punch card the same as a digital stamp card?', a: 'Yes. Punch card, stamp card and loyalty card name the same idea: one mark per visit and a reward at the end. Digital means the card lives in the phone wallet instead of on paper.' },
+  { q: 'What if a customer has an old phone?', a: 'Keep a few paper cards by the register for the customers who prefer them. Most of your regulars will take the phone version once they see it is one scan.' },
+  { q: 'Can I move my paper regulars to the phone?', a: 'Yes. When a regular hands you a paper card, give them the digital one with the same number of punches, and keep the paper card. Say it at the counter so nobody loses progress.' },
+];
+const parts = [
+  ['Shop name and logo', 'What the customer sees when they flick through their wallet.'],
+  ['The punches', 'Six of ten filled: the progress that makes the next visit feel worth it.'],
+  ['The reward', 'In plain words, on the front, so nobody has to ask.'],
+  ['The code', 'What your team scans or reads to add the punch.'],
+  ['Back of the pass', 'Address, hours and rules, one tap away.'],
+];
+---
+<Guide
+  title="Digital Punch Card: What It Is and How Customers Save It"
+  description="A digital punch card lives in Apple Wallet or Google Wallet, with no app to download. How a customer saves it, how it gets punched, and paper vs. phone."
+  path="/digital-punch-card/"
+  name="Digital punch card"
+  h1="The digital punch card, explained from the shop floor"
+  tag="08" kicker="Tag 08 · The card on the phone"
+  ld={[howToLd('How a customer saves a digital punch card', steps), faqLd(faq)]}
+>
+  <p class="lead">A digital punch card is the paper card your regulars already know, moved into the wallet on their phone: one punch per visit, a reward at the end, and nothing to lose in a coat pocket. Here is what it looks like, how a customer saves it and how to start one.</p>
+
+  <figure class="dpc" aria-labelledby="dpc-cap">
+    <span class="ex">Example illustration, not a real pass</span>
+    <div class="dpc-pass" role="img" aria-label="Example digital punch card for a made-up shop, Juniper Boutique: 6 of 10 punches filled, reward 15% off your next piece, and a code at the bottom">
+      <div class="dpc-top"><span class="dpc-logo">J</span><span class="dpc-name">Juniper Boutique</span><i class="dpc-n">1</i></div>
+      <div class="dpc-dots">{Array.from({ length: 10 }, (_, i) => <span class={i < 6 ? 'on' : ''}></span>)}<i class="dpc-n">2</i></div>
+      <p class="dpc-rw"><small>Reward at 10</small>15% off your next piece<i class="dpc-n">3</i></p>
+      <div class="dpc-row"><div class="dpc-code"><span></span></div><i class="dpc-n">4</i></div>
+      <p class="dpc-back">ⓘ Details on the back<i class="dpc-n">5</i></p>
+    </div>
+    <figcaption id="dpc-cap">
+      <ol class="dpc-parts">{parts.map(([t, d]) => <li><b>{t}.</b> {d}</li>)}</ol>
+    </figcaption>
+  </figure>
+
+  <h2>What is a digital punch card?</h2>
+  <p>A digital punch card is a loyalty card stored as a pass in Apple Wallet or Google Wallet. It does the same job as the paper one: each visit with a purchase adds a punch, and the last punch earns the reward. The difference is where it lives. Paper sits in a wallet until it gets washed, lost or forgotten; the pass sits on the phone the customer already carries, next to their boarding passes and payment cards.</p>
+  <p>For the shop, it also does something paper cannot: it tells you who comes back. Each punch is recorded, so you can see your regulars without a notebook.</p>
+
+  <h2>How does a customer save a digital punch card?</h2>
+  <ol class="steps">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
+  <p>That is the whole sign-up. It takes about as long as handing over a paper card, and the customer leaves with the first punch already on it.</p>
+
+  <h2>Apple Wallet and Google Wallet loyalty cards</h2>
+  <p>Apple Wallet comes on every iPhone; Google Wallet is the wallet for Android phones and comes installed on many of them. Both keep loyalty cards as passes that show the shop's name, colors, progress and a code. When the shop adds a punch, the pass on the phone updates, so the customer sees the new count without doing anything. Both wallets also hold the customer's other cards, which is why a pass there is opened far more often than a card in a drawer.</p>
+
+  <h2>Do customers need to download an app?</h2>
+  <p>No. The wallet is already on the phone, so the customer scans, taps Add, and is done. This is the main reason digital punch cards work for small shops: nobody wants a separate app for every store on the block. If someone's phone is very old, keep a few paper cards by the register for them.</p>
+
+  <h2>Digital punch card vs. paper</h2>
+  <div class="table"><table>
+    <thead><tr><th></th><th>Paper punch card</th><th>Digital punch card</th></tr></thead>
+    <tbody>
+      <tr><td>Lost or washed</td><td>Start over</td><td>Still on the phone</td></tr>
+      <tr><td>Copies</td><td>A matching punch is easy to buy</td><td>Only your team can add a punch</td></tr>
+      <tr><td>Who comes back</td><td>Unknown unless you take notes</td><td>Visible, customer by customer</td></tr>
+      <tr><td>Reaching regulars</td><td>Only when they walk in</td><td>A notification when you want them back</td></tr>
+      <tr><td>Cost to start</td><td>Printing and a punch</td><td>A subscription</td></tr>
+    </tbody>
+  </table></div>
+  <p>Paper still has a place: it costs little to try, and it is a good way to test the reward before you commit. The five steps for choosing the reward and training the counter are the same either way; they are in our guide to the <a href="/frequent-customer-program/">frequent customer program</a>.</p>
+
+  <h2>How to start a digital punch card for your shop</h2>
+  <p>Pick the reward and the number of punches first, using your regulars' rhythm. Then set up the card, print the QR code and put it where people pay. Tell every customer at the register for the first two weeks, and put a small sign in the window. To bring new faces to that register in the first place, see <a href="/increase-foot-traffic/">how to increase foot traffic</a>, and for one post, one email and one window that announce the card, <a href="/boutique-marketing-ideas/">boutique marketing ideas</a>.</p>
+
+  <Almendro expanded />
+
+  <section class="faq">
+    <h2>Questions at the counter</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+</Guide>
+
+<style is:global>
+.dpc{margin:8px 0 22px}
+.dpc-pass{position:relative;max-width:320px;margin:8px auto 10px;background:var(--c1d);color:#fff;border-radius:18px;padding:16px 46px 14px 18px;box-shadow:4px 4px 0 var(--c2)}
+.dpc-top{display:flex;align-items:center;gap:10px;position:relative}
+.dpc-logo{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c1d);display:grid;place-items:center;font:400 20px var(--fd)}
+.dpc-name{font:400 20px var(--fd)}
+.dpc-dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 12px;position:relative}
+.dpc-dots span{aspect-ratio:1;border:2px solid #fff;border-radius:50%}
+.dpc-dots span.on{background:var(--c3)}
+.dpc-rw{margin:0 0 12px;font-weight:700;position:relative}
+.dpc-rw small{display:block;font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.dpc-row{position:relative}
+.dpc-code{background:#fff;border-radius:8px;padding:10px;width:96px}
+.dpc-code span{display:block;aspect-ratio:1;background:repeating-linear-gradient(90deg,var(--c5) 0 6px,#fff 6px 10px),repeating-linear-gradient(0deg,var(--c5) 0 6px,#fff 6px 12px);background-blend-mode:multiply}
+.dpc-back{margin:10px 0 0;font-size:13px;text-align:right;position:relative}
+.dpc-n{position:absolute;right:-36px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--c2);color:var(--c5);font:700 12px/22px var(--ft);font-style:normal;text-align:center}
+.dpc-parts{max-width:460px;margin:0 auto;font-size:15px}
+</style>

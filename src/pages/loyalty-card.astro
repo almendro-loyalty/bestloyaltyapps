@@ -1,0 +1,122 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Almendro from '../components/Almendro.astro';
+import { faqLd } from '../data/site';
+import { COLORS, PUNCHES, EXAMPLE, cardSvg } from '../data/card';
+const svg = cardSvg(EXAMPLE);
+const faq = [
+  { q: 'Is the loyalty card maker free?', a: 'Yes. You type your shop name, punches and reward, and download or print the card. There is no sign-up and nothing is sent to a server.' },
+  { q: 'What size should a loyalty card be?', a: 'Business card size is the usual choice, because it fits a wallet. The print sheet puts eight cards on a page; check the scale is 100% before you print a batch.' },
+  { q: 'Do I need a special stamp or punch?', a: 'Use a hole punch or a stamp with a shape of your own, not a plain round one anyone can buy. It makes copies harder.' },
+];
+---
+<Guide
+  title="Free Loyalty Card Maker for Boutiques and Small Shops"
+  description="Make a loyalty card for your shop: shop name, punches and reward, preview it and print it free. Then see paper next to a card on the phone."
+  path="/loyalty-card/"
+  name="Loyalty card"
+  h1="Make a loyalty card your regulars actually keep"
+  tag="07" kicker="Tag 07 · The loyalty card"
+  ld={[faqLd(faq)]}
+>
+  <p class="lead">A loyalty card is the small card that rewards a customer for coming back: one punch per visit, a reward at the end. Make yours below for your shop, preview it, then print it or download it free.</p>
+
+  <p class="pasos-l"><span><b>1</b> Type your shop name ·</span> <span><b>2</b> Pick punches and reward ·</span> <span><b>3</b> Print or download</span></p>
+  <form class="planner" id="lc" novalidate aria-label="Loyalty card maker">
+    <p><span class="ex" id="lc-ex">Example filled in: Juniper Boutique is a made-up shop</span></p>
+    <div class="pl-f">
+      <div><label for="lc-n">Shop name</label><input id="lc-n" type="text" value={EXAMPLE.name} maxlength="40" autocomplete="organization"></div>
+      <div><label for="lc-p">Punches</label><select id="lc-p">{PUNCHES.map((n) => <option value={n} selected={n === EXAMPLE.punches}>{n} punches</option>)}</select></div>
+      <div><label for="lc-r">Reward</label><input id="lc-r" type="text" value={EXAMPLE.reward} maxlength="48" autocomplete="off"></div>
+      <div><label for="lc-c">Window color</label><select id="lc-c">{COLORS.map((c) => <option value={c.hex} selected={c.hex === EXAMPLE.color}>{c.name}</option>)}</select></div>
+    </div>
+    <div class="lc-prev" id="lc-prev" aria-live="polite" set:html={svg} />
+    <div class="lc-acts">
+      <button type="button" class="btn" id="lc-print">Print 8 per page</button>
+      <button type="button" class="btn sec" id="lc-dl">Download the card (SVG)</button>
+    </div>
+    <p class="help" id="lc-after" hidden>Printed or saved. Before you cut a stack of them, see how <a href="#paper-vs-phone">a paper card compares with a card on the phone</a>.</p>
+  </form>
+  <div id="lc-sheet" aria-hidden="true"></div>
+
+  <h2>What is a loyalty card?</h2>
+  <p>A loyalty card is a promise you can hold: come back a set number of times, and the shop gives you something. Each visit with a purchase earns one punch or stamp; the last box is the reward. For a boutique or a small shop, it is the simplest frequent customer program there is, and the one regulars understand without a word of explanation.</p>
+  <p>It works because the customer sees the progress. Three punches in, the reward feels close, and the next time they pass your window they have a reason to come in rather than keep walking.</p>
+
+  <h2>How many punches and what reward for a retail shop?</h2>
+  <p>Fewer punches than a café. People buy coffee most days, so a café card can ask for ten. A shop is visited every few weeks, so six to eight punches keeps the reward within reach of your monthly regulars. If your regulars come about once a month, eight punches is most of a year; six is about half.</p>
+  <p>The reward should feel like a gift, not a coupon you could find anywhere: a small item from your shelves, free gift wrap for a season, a tote with your name, or a percentage off the next piece, as in the Juniper example. Work out what it costs you, not what it sells for, before you print.</p>
+
+  <h2 id="paper-vs-phone">Paper loyalty card vs. a card on the phone</h2>
+  <p>The card you just made works on paper, and many shops start there. Here is what happens to it once it leaves the counter:</p>
+  <div class="table"><table>
+    <thead><tr><th></th><th>Paper card</th><th>Card on the phone</th></tr></thead>
+    <tbody>
+      <tr><td>It gets lost</td><td>The customer starts over</td><td>It stays on the phone</td></tr>
+      <tr><td>It gets damaged</td><td>Rain and washing machines win</td><td>Nothing to soak</td></tr>
+      <tr><td>It gets copied</td><td>A matching punch is easy to buy</td><td>Only your team can stamp</td></tr>
+      <tr><td>Who comes back</td><td>It doesn't tell you</td><td>You see it, customer by customer</td></tr>
+    </tbody>
+  </table></div>
+  <p>Our guide to <a href="/frequent-customer-program/">setting up a frequent customer program</a> walks through the same choice step by step, from picking the reward to training the counter.</p>
+
+  <Almendro />
+
+  <h2>What to print on a loyalty card</h2>
+  <ul>
+    <li><b>Your shop name</b>, big enough to read across the counter.</li>
+    <li><b>The boxes</b>, one per visit, with the last one marked as the reward.</li>
+    <li><b>The reward in plain words</b>: "15% off your next piece", not "a special treat".</li>
+    <li><b>On the back, if you print two sides:</b> your address, your hours, a line for the customer's name and any rule, such as one punch per visit.</li>
+  </ul>
+  <p>Leave out the fine print you would have to explain. If a rule needs a paragraph, it is the wrong rule.</p>
+
+  <h2>How do loyalty cards work for small businesses?</h2>
+  <p>The whole system fits in three moments. At the register, you offer the card and give the first punch with the purchase. At each visit, you punch it when they pay. On the last box, you hand over the reward and the next card in the same moment. The card works only if everyone at the counter does those three things the same way, every time, so write one sentence your team says when they hand it out.</p>
+
+  <h2>Put the card in the window</h2>
+  <p>A loyalty card nobody knows about earns nothing. Put a small "Regulars first" sign in the glass with the reward on it, so people walking past see that coming back is rewarded; our <a href="/window-display-ideas/">window display ideas</a> show where a sign like that sits without cluttering the window. Then add the card to the rest of your marketing: one post when it launches, one line at checkout, one mention in your email. More ways to spread the word are in <a href="/boutique-marketing-ideas/">boutique marketing ideas</a>.</p>
+
+  <section class="faq">
+    <h2>Questions at the counter</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+</Guide>
+
+<style is:global>
+.lc-prev{max-width:420px;margin:12px auto 6px}
+.lc-prev svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:4px 4px 0 var(--c2)}
+.lc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#lc-sheet{display:none}
+@media print{
+  @page{size:letter portrait;margin:10mm}
+  body *{visibility:hidden}
+  #lc-sheet,#lc-sheet *{visibility:visible}
+  #lc-sheet{display:grid!important;position:absolute;left:0;top:0;grid-template-columns:repeat(2,85mm);grid-auto-rows:54mm;gap:4mm}
+  #lc-sheet svg{width:85mm;height:54mm}
+}
+</style>
+
+<script>
+import { cardSvg } from '../data/card';
+const $ = (s: string) => document.querySelector(s) as HTMLInputElement;
+const opts = () => ({ name: $('#lc-n').value, punches: +$('#lc-p').value, reward: $('#lc-r').value, color: $('#lc-c').value });
+const draw = () => { $('#lc-prev').innerHTML = cardSvg(opts()); };
+$('#lc').addEventListener('input', () => { ($('#lc-ex') as HTMLElement).hidden = true; draw(); });
+$('#lc').addEventListener('change', draw);
+const after = () => { ($('#lc-after') as HTMLElement).hidden = false; };
+$('#lc-print').addEventListener('click', () => {
+  const s = cardSvg(opts());
+  ($('#lc-sheet') as HTMLElement).innerHTML = s.repeat(8);
+  window.print(); after();
+});
+$('#lc-dl').addEventListener('click', () => {
+  const blob = new Blob([cardSvg(opts())], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ((opts().name.trim() || 'loyalty').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'loyalty') + '-loyalty-card.svg';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  after();
+});
+</script>
