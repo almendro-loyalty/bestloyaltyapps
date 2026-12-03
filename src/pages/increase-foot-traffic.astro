@@ -1,6 +1,7 @@
 ---
 import Guide from '../layouts/Guide.astro';
 import { faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const faq = [
   { q: 'What is the fastest way to increase foot traffic?', a: 'Make the shop look open and inviting from the sidewalk: a lit window that changed this week, an open or propped door if the weather allows, and a sidewalk sign with one line. Then give the people who already know you a reason to come back this week.' },
   { q: 'How do I measure foot traffic without a counter?', a: 'Tally by hand. Pick fifteen minutes at the same hour each day, count people who pass, stop and come in, and compare week to week. It is rough, but it shows direction.' },
@@ -105,4 +106,5 @@ const faq = [
     <h2>Questions at the counter</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </section>
+  <BloqueGuia tema="More foot traffic" ruta="/increase-foot-traffic/" />
 </Guide>

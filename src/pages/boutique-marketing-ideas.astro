@@ -1,6 +1,7 @@
 ---
 import Guide from '../layouts/Guide.astro';
 import { faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const faq = [
   { q: 'What is the cheapest way to market a boutique?', a: 'Your window, your regulars and your neighbors. A window that changes every week, a reason for regulars to come back and a few friendly relationships with the shops around you cost time, not money.' },
   { q: 'Should a small boutique run sales?', a: 'Sparingly. Frequent discounts teach customers to wait. A reward for regulars, a small gift with purchase or a private evening for your best customers often works better than a percentage off for everyone.' },
@@ -82,4 +83,5 @@ const faq = [
     <h2>Questions at the counter</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </section>
+  <BloqueGuia tema="Good boutique marketing" ruta="/boutique-marketing-ideas/" />
 </Guide>

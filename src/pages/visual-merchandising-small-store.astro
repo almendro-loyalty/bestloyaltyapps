@@ -1,6 +1,7 @@
 ---
 import Guide from '../layouts/Guide.astro';
 import { faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const steps = [
   { name: 'Walk in as a stranger', text: 'Enter your shop from the sidewalk and note where your eyes go first, what you can reach and where you stop.' },
   { name: 'Clear the first few steps', text: 'Keep the area just inside the door open so people can adjust before they shop.' },
@@ -84,4 +85,5 @@ const faq = [
     <h2>Questions at the counter</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </section>
+  <BloqueGuia tema="A well-dressed table" ruta="/visual-merchandising-small-store/" />
 </Guide>

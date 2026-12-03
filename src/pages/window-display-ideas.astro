@@ -1,6 +1,7 @@
 ---
 import Guide from '../layouts/Guide.astro';
 import { faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const faq = [
   { q: 'How much does a good window display cost?', a: 'It can cost almost nothing. Most of the ideas here use stock you already have, paper, string and a few hours. Spend on lighting before props: a lit window works after dark, and a dark one does not exist at night.' },
   { q: 'How many products should go in a small window?', a: 'Fewer than you think. One hero piece, or a small group that tells one story, reads from the sidewalk. If you can’t say what the window is about in five words, take something out.' },
@@ -90,4 +91,5 @@ const faq = [
     <h2>Questions at the counter</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </section>
+  <BloqueGuia tema="A window that stops the sidewalk" ruta="/window-display-ideas/" />
 </Guide>
